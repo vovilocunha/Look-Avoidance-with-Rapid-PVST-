@@ -1,0 +1,131 @@
+
+R4#
+
+R4#show run
+
+Building configuration...
+
+Current configuration : 3763 bytes
+!
+version 15.9
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname R4
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+!
+!
+!
+mmi polling-interval 60
+no mmi auto-configure
+no mmi pvc
+mmi snmp-timeout 180
+!         
+!
+no ip icmp rate-limit unreachable
+!
+!
+no ip domain lookup
+ip cef
+ipv6 unicast-routing
+ipv6 cef
+!
+multilink bundle-name authenticated
+!
+!
+!
+redundancy
+!
+no cdp log mismatch duplex
+!
+ip tcp synwait-time 5
+! 
+!
+interface Loopback0
+ ip address 50.0.4.1 255.255.255.0
+ ip ospf network point-to-point
+!
+interface Loopback1
+ ip address 50.1.4.1 255.255.255.0
+ ip ospf network point-to-point
+!
+interface Loopback2
+ ip address 50.2.4.1 255.255.255.0
+ ip ospf network point-to-point
+!
+interface GigabitEthernet0/0
+ ip address 10.100.34.2 255.255.255.240
+ duplex auto
+ speed auto
+ media-type rj45
+ ipv6 address 2001:1111:2222:3400::2/64
+!
+interface GigabitEthernet0/1
+ ip address 10.100.14.2 255.255.255.224
+ duplex auto
+ speed auto
+ media-type rj45
+ ipv6 address 2001:1111:2222:1400::2/64
+!
+interface GigabitEthernet0/2
+ ip address 10.100.24.2 255.255.255.248
+ duplex auto
+ speed auto
+ media-type rj45
+ ipv6 address 2001:1111:2222:2400::2/64
+!
+interface GigabitEthernet0/3
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/4
+ ip address 10.100.46.1 255.255.255.252
+ duplex auto
+ speed auto
+ media-type rj45
+ ipv6 address 2001:1111:2222:4600::1/64
+!
+router rip
+ version 2
+ network 0.0.0.0
+ no auto-summary
+!         
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+!
+ipv6 ioam timestamp
+!
+!
+
+!
+line con 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line aux 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line vty 0 4
+ password cisco
+ login
+ transport input telnet
+!
+no scheduler allocate
+!
+end
+
+R4#$                                                                         

@@ -1,0 +1,119 @@
+
+R1#ping 10.100.14.2
+
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.100.14.2, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 4/5/7 ms
+R1#
+R1#
+
+R1#show run
+
+Building configuration...
+
+Current configuration : 3485 bytes
+!
+version 15.9
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname R1
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+!
+!
+!
+mmi polling-interval 60
+no mmi auto-configure
+no mmi pvc
+mmi snmp-timeout 180
+!        
+!
+!
+!
+no ip domain lookup
+ip cef
+ipv6 unicast-routing
+ipv6 cef
+!
+multilink bundle-name authenticated
+!
+!
+redundancy
+!         
+!
+!
+!
+interface Loopback0
+ ip address 50.0.1.1 255.255.255.0
+ ip ospf network point-to-point
+!
+interface Loopback1
+ ip address 50.1.1.1 255.255.255.0
+ ip ospf network point-to-point
+!
+interface Loopback2
+ ip address 50.2.1.1 255.255.255.0
+ ip ospf network point-to-point
+!
+interface GigabitEthernet0/0
+ ip address 10.100.12.1 255.255.255.240
+ duplex auto
+ speed auto
+ media-type rj45
+ ipv6 address 2001:1111:2222:1200::1/64
+!
+interface GigabitEthernet0/1
+ ip address 10.100.14.1 255.255.255.224
+ duplex auto
+ speed auto
+ media-type rj45
+ ipv6 address 2001:1111:2222:1400::1/64
+!
+interface GigabitEthernet0/2
+ ip address 10.100.13.1 255.255.255.248
+ duplex auto
+ speed auto
+ media-type rj45
+ ipv6 address 2001:1111:2222:1300::1/64
+!
+interface GigabitEthernet0/3
+ ip address 10.100.15.1 255.255.255.224
+ duplex auto
+ speed auto
+ media-type rj45
+ ipv6 address 2001:1111:2222:1500::1/64
+!
+router rip
+ version 2
+ network 0.0.0.0
+ no auto-summary
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+!
+ipv6 ioam timestamp
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ password cisco
+ login
+ transport input telnet
+!
+no scheduler allocate
+!
+end
+
+R1#                 
